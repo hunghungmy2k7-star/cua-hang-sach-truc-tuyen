@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách sách</title>
+</head>
+<body>
+    <h1>Danh sách sách</h1>
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Tên sách</th>
+            <th>Tác giả</th>
+            <th>Giá</th>
+        </tr>
+        <tr th:each="s : ${danhSach}">
+            <td th:text="${s.ten}"></td>
+            <td th:text="${s.tacGia}"></td>
+            <td th:text="${#numbers.formatInteger(s.gia, 1, 'POINT')} + ' đ'"></td>
+        </tr>
+    </table>
+</body>
+</html>
