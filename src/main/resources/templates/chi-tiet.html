@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${sach.ten}">Chi tiết sách</title>
+</head>
+<body>
+    <h1 th:text="${sach.ten}"></h1>
+    <p>Tác giả: <span th:text="${sach.tacGia}"></span></p>
+    <p>Giá: <span th:text="${#numbers.formatInteger(sach.gia, 1, 'POINT')} + ' đ'"></span></p>
+    <p><a href="/sach">Quay lại danh sách</a></p>
+</body>
+</html>

@@ -6,6 +6,11 @@
 </head>
 <body>
     <h1>Danh sách sách</h1>
+    <form action="/sach" method="get">
+        <input type="text" name="tuKhoa" th:value="${tuKhoa}" placeholder="Nhập tên sách">
+        <button type="submit">Tìm</button>
+    </form>
+    <p th:if="${danhSach.isEmpty()}">Không tìm thấy sách nào.</p>
     <table border="1" cellpadding="8">
         <tr>
             <th>Tên sách</th>
@@ -13,7 +18,7 @@
             <th>Giá</th>
         </tr>
         <tr th:each="s : ${danhSach}">
-            <td th:text="${s.ten}"></td>
+            <td><a th:href="@{/sach/{id}(id=${s.id})}" th:text="${s.ten}"></a></td>
             <td th:text="${s.tacGia}"></td>
             <td th:text="${#numbers.formatInteger(s.gia, 1, 'POINT')} + ' đ'"></td>
         </tr>
