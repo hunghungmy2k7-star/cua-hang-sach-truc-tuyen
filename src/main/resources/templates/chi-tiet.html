@@ -8,6 +8,9 @@
     <h1 th:text="${sach.ten}"></h1>
     <p>Tác giả: <span th:text="${sach.tacGia}"></span></p>
     <p>Giá: <span th:text="${#numbers.formatInteger(sach.gia, 1, 'POINT')} + ' đ'"></span></p>
+        <form th:action="@{/gio-hang/them/{id}(id=${sach.id})}" method="post">
+        <button type="submit">Thêm vào giỏ</button>
+    </form>
     <p><a href="/sach">Quay lại danh sách</a></p>
 </body>
 </html>

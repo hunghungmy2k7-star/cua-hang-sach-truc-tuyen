@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Giỏ hàng</title>
+</head>
+<body>
+    <h1>Giỏ hàng</h1>
+    <p th:if="${cacDong.isEmpty()}">Giỏ hàng đang trống.</p>
+    <table border="1" cellpadding="8" th:unless="${cacDong.isEmpty()}">
+        <tr>
+            <th>Tên sách</th>
+            <th>Giá</th>
+            <th>Số lượng</th>
+            <th>Thành tiền</th>
+            <th></th>
+        </tr>
+        <tr th:each="d : ${cacDong}">
+            <td th:text="${d.sach().ten}"></td>
+            <td th:text="${#numbers.formatInteger(d.sach().gia, 1, 'POINT')} + ' đ'"></td>
+            <td th:text="${d.soLuong()}"></td>
+            <td th:text="${#numbers.formatInteger(d.thanhTien(), 1, 'POINT')} + ' đ'"></td>
+            <td>
+                <form th:action="@{/gio-hang/xoa/{id}(id=${d.sach().id})}" method="post">
+                    <button type="submit">Xóa</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+    <p>Tổng tiền: <b th:text="${#numbers.formatInteger(tongTien, 1, 'POINT')} + ' đ'"></b></p>
+    <p><a href="/sach">Tiếp tục chọn sách</a></p>
+</body>
+</html>
