@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <title>Danh sách sách</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+    <div th:replace="~{menu :: menu}"></div>
     <h1>Danh sách sách</h1>
     <form action="/sach" method="get">
         <input type="text" name="tuKhoa" th:value="${tuKhoa}" placeholder="Nhập tên sách">

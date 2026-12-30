@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <title>Giỏ hàng</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+    <div th:replace="~{menu :: menu}"></div>
     <h1>Giỏ hàng</h1>
     <p th:if="${cacDong.isEmpty()}">Giỏ hàng đang trống.</p>
     <table border="1" cellpadding="8" th:unless="${cacDong.isEmpty()}">

@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <title>Đơn hàng</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+    <div th:replace="~{menu :: menu}"></div>
     <h1>Đặt hàng thành công!</h1>
     <p>Mã đơn hàng: <b th:text="${donHang.id}"></b></p>
     <p>Người nhận: <span th:text="${donHang.hoTen}"></span></p>

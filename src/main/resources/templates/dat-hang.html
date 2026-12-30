@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <title>Đặt hàng</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+    <div th:replace="~{menu :: menu}"></div>
     <h1>Đặt hàng</h1>
     <form action="/dat-hang" method="post">
         <p>Họ tên: <input type="text" name="hoTen" required></p>
