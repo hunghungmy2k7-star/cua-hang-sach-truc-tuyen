@@ -18,6 +18,9 @@ public class GioHang {
         public void xoa(Long maSach) {
         soLuongTheoMa.remove(maSach);
     }
+        public void xoaHet() {
+        soLuongTheoMa.clear();
+    }
 
     public Map<Long, Integer> getSoLuongTheoMa() {
         return soLuongTheoMa;

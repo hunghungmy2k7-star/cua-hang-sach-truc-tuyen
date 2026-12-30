@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đơn hàng</title>
+</head>
+<body>
+    <h1>Đặt hàng thành công!</h1>
+    <p>Mã đơn hàng: <b th:text="${donHang.id}"></b></p>
+    <p>Người nhận: <span th:text="${donHang.hoTen}"></span></p>
+    <p>Số điện thoại: <span th:text="${donHang.soDienThoai}"></span></p>
+    <p>Địa chỉ: <span th:text="${donHang.diaChi}"></span></p>
+    <ul>
+        <li th:each="d : ${donHang.cacDong}" th:text="${d.tenSach} + ' x ' + ${d.soLuong}"></li>
+    </ul>
+    <p>Tổng tiền: <b th:text="${#numbers.formatInteger(donHang.tongTien, 1, 'POINT')} + ' đ'"></b></p>
+    <p><a href="/sach">Tiếp tục mua sách</a></p>
+</body>
+</html>

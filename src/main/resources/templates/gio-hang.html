@@ -28,6 +28,7 @@
         </tr>
     </table>
     <p>Tổng tiền: <b th:text="${#numbers.formatInteger(tongTien, 1, 'POINT')} + ' đ'"></b></p>
+    <p th:unless="${cacDong.isEmpty()}"><a href="/dat-hang">Đặt hàng</a></p>
     <p><a href="/sach">Tiếp tục chọn sách</a></p>
 </body>
 </html>
