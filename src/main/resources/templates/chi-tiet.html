@@ -6,6 +6,8 @@
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+    <div th:replace="~{menu :: menu}"></div>
+    <div th:replace="~{menu :: menu}"></div>
     <h1 th:text="${sach.ten}"></h1>
     <p>Tác giả: <span th:text="${sach.tacGia}"></span></p>
     <p>Giá: <span th:text="${#numbers.formatInteger(sach.gia, 1, 'POINT')} + ' đ'"></span></p>
