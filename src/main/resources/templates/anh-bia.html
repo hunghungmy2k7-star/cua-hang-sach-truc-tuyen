@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ảnh bìa sách</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div th:replace="~{menu :: menu}"></div>
+    <h1>Ảnh bìa: <span th:text="${sach.ten}"></span></h1>
+    <p th:if="${sach.anhBia}"><img class="bia-lon" th:src="@{/anh-bia/{ten}(ten=${sach.anhBia})}" alt="Ảnh bìa hiện tại"></p>
+    <form th:action="@{/quan-ly/sach/anh/{id}(id=${sach.id})}" method="post" enctype="multipart/form-data">
+        <p>Chọn ảnh (JPG, PNG hoặc WEBP, tối đa 5 MB): <input type="file" name="anh" accept="image/jpeg,image/png,image/webp" required></p>
+        <button type="submit">Lưu ảnh</button>
+    </form>
+    <p><a href="/quan-ly/sach">Quay lại</a></p>
+</body>
+</html>

@@ -8,6 +8,7 @@
 <body>
     <div th:replace="~{menu :: menu}"></div>
     <h1 th:text="${sach.ten}"></h1>
+    <img class="bia-lon" th:if="${sach.anhBia}" th:src="@{/anh-bia/{ten}(ten=${sach.anhBia})}" alt="Ảnh bìa">
     <p>Tác giả: <span th:text="${sach.tacGia}"></span></p>
     <p>Giá: <span th:text="${#numbers.formatInteger(sach.gia, 1, 'POINT')} + ' đ'"></span></p>
         <form th:action="@{/gio-hang/them/{id}(id=${sach.id})}" method="post">

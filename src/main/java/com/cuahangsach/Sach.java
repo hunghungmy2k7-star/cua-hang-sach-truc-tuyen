@@ -14,6 +14,7 @@ public class Sach {
     private String ten;
     private String tacGia;
     private long gia;
+    private String anhBia;
 
     protected Sach() {
     }
@@ -29,7 +30,13 @@ public class Sach {
         this.gia = gia;
     }
 
+    public String getAnhBia() {
+        return anhBia;
+    }
 
+    public void setAnhBia(String anhBia) {
+        this.anhBia = anhBia;
+    }
     public Long getId() {
         return id;
     }

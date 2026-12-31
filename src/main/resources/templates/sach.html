@@ -15,11 +15,13 @@
     <p th:if="${danhSach.isEmpty()}">Không tìm thấy sách nào.</p>
     <table border="1" cellpadding="8">
         <tr>
+            <th>Ảnh</th>
             <th>Tên sách</th>
             <th>Tác giả</th>
             <th>Giá</th>
         </tr>
         <tr th:each="s : ${danhSach}">
+            <td><img class="bia-nho" th:if="${s.anhBia}" th:src="@{/anh-bia/{ten}(ten=${s.anhBia})}" alt="Ảnh bìa"></td>
             <td><a th:href="@{/sach/{id}(id=${s.id})}" th:text="${s.ten}"></a></td>
             <td th:text="${s.tacGia}"></td>
             <td th:text="${#numbers.formatInteger(s.gia, 1, 'POINT')} + ' đ'"></td>

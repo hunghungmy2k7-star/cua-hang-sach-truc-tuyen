@@ -25,6 +25,7 @@
             <td th:text="${#numbers.formatInteger(s.gia, 1, 'POINT')} + ' đ'"></td>
             <td>
                 <a th:href="@{/quan-ly/sach/sua/{id}(id=${s.id})}">Sửa</a>
+                <a th:href="@{/quan-ly/sach/anh/{id}(id=${s.id})}">Ảnh</a>
                 <form th:action="@{/quan-ly/sach/xoa/{id}(id=${s.id})}" method="post" onsubmit="return confirm('Xóa cuốn sách này?')">
                     <button type="submit">Xóa</button>
                 </form>
