@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý sách</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div th:replace="~{menu :: menu}"></div>
+    <h1>Quản lý sách</h1>
+    <p><a href="/quan-ly">Xem đơn hàng</a></p>
+    <p><a href="/quan-ly/sach/them">Thêm sách</a></p>
+    <table>
+        <tr>
+            <th>Mã</th>
+            <th>Tên sách</th>
+            <th>Tác giả</th>
+            <th>Giá</th>
+            <th></th>
+        </tr>
+        <tr th:each="s : ${danhSach}">
+            <td th:text="${s.id}"></td>
+            <td th:text="${s.ten}"></td>
+            <td th:text="${s.tacGia}"></td>
+            <td th:text="${#numbers.formatInteger(s.gia, 1, 'POINT')} + ' đ'"></td>
+            <td>
+                <a th:href="@{/quan-ly/sach/sua/{id}(id=${s.id})}">Sửa</a>
+                <form th:action="@{/quan-ly/sach/xoa/{id}(id=${s.id})}" method="post" onsubmit="return confirm('Xóa cuốn sách này?')">
+                    <button type="submit">Xóa</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

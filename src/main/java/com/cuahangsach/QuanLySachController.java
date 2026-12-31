@@ -1,0 +1,65 @@
+package com.cuahangsach;
+
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.bind.annotation.RequestParam;
+@Controller
+public class QuanLySachController {
+
+    private final SachRepository sachRepository;
+
+    public QuanLySachController(SachRepository sachRepository) {
+        this.sachRepository = sachRepository;
+    }
+
+    @GetMapping("/quan-ly/sach")
+    public String danhSach(Model model) {
+        model.addAttribute("danhSach", sachRepository.findAll(Sort.by("id")));
+        return "quan-ly-sach";
+    }
+
+    @PostMapping("/quan-ly/sach/xoa/{id}")
+    public String xoa(@PathVariable("id") Long id) {
+        sachRepository.deleteById(id);
+        return "redirect:/quan-ly/sach";
+    }
+        @GetMapping("/quan-ly/sach/them")
+    public String formThem() {
+        return "them-sach";
+    }
+
+    @PostMapping("/quan-ly/sach/them")
+    public String them(@RequestParam("ten") String ten,
+                       @RequestParam("tacGia") String tacGia,
+                       @RequestParam("gia") long gia) {
+        sachRepository.save(new Sach(ten, tacGia, gia));
+        return "redirect:/quan-ly/sach";
+    }
+        @GetMapping("/quan-ly/sach/sua/{id}")
+    public String formSua(@PathVariable("id") Long id, Model model) {
+        model.addAttribute("sach", timSach(id));
+        return "sua-sach";
+    }
+
+    @PostMapping("/quan-ly/sach/sua/{id}")
+    public String sua(@PathVariable("id") Long id,
+                      @RequestParam("ten") String ten,
+                      @RequestParam("tacGia") String tacGia,
+                      @RequestParam("gia") long gia) {
+        Sach sach = timSach(id);
+        sach.capNhat(ten, tacGia, gia);
+        sachRepository.save(sach);
+        return "redirect:/quan-ly/sach";
+    }
+
+    private Sach timSach(Long id) {
+        return sachRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+    }
+}

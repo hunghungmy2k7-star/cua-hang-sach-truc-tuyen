@@ -23,6 +23,12 @@ public class Sach {
         this.tacGia = tacGia;
         this.gia = gia;
     }
+        public void capNhat(String ten, String tacGia, long gia) {
+        this.ten = ten;
+        this.tacGia = tacGia;
+        this.gia = gia;
+    }
+
 
     public Long getId() {
         return id;

@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <title>Quản lý đơn hàng</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
     <div th:replace="~{menu :: menu}"></div>
     <h1>Quản lý đơn hàng</h1>
     <p>Có <b th:text="${danhSach.size()}"></b> đơn hàng</p>
     <table>
-        <link rel="stylesheet" href="/style.css">
         <tr>
             <th>Mã</th>
             <th>Thời gian</th>

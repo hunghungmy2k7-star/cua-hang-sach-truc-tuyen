@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sửa sách</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div th:replace="~{menu :: menu}"></div>
+    <h1>Sửa sách</h1>
+    <form th:action="@{/quan-ly/sach/sua/{id}(id=${sach.id})}" method="post">
+        <p>Tên sách: <input type="text" name="ten" th:value="${sach.ten}" required></p>
+        <p>Tác giả: <input type="text" name="tacGia" th:value="${sach.tacGia}" required></p>
+        <p>Giá (đồng): <input type="number" name="gia" th:value="${sach.gia}" min="0" required></p>
+        <button type="submit">Lưu</button>
+    </form>
+    <p><a href="/quan-ly/sach">Quay lại</a></p>
+</body>
+</html>
