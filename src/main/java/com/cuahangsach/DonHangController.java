@@ -1,5 +1,8 @@
 package com.cuahangsach;
 
+import java.security.Principal;
+import jakarta.servlet.http.HttpSession;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -33,7 +36,8 @@ public class DonHangController {
     @PostMapping("/dat-hang")
     public String datHang(@RequestParam("hoTen") String hoTen,
                           @RequestParam("soDienThoai") String soDienThoai,
-                          @RequestParam("diaChi") String diaChi) {
+                          @RequestParam("diaChi") String diaChi,
+                          HttpSession phien) {
         if (gioHang.getSoLuongTheoMa().isEmpty()) {
             return "redirect:/gio-hang";
         }
@@ -43,11 +47,15 @@ public class DonHangController {
         }
         donHangRepository.save(donHang);
         gioHang.xoaHet();
+        phien.setAttribute("donVuaDat", donHang.getId());
         return "redirect:/don-hang/" + donHang.getId();
     }
 
-    @GetMapping("/don-hang/{id}")
-    public String xem(@PathVariable("id") Long id, Model model) {
+        @GetMapping("/don-hang/{id}")
+    public String xem(@PathVariable("id") Long id, Model model, HttpSession phien, Principal nguoiQuanLy) {
+        if (nguoiQuanLy == null && !id.equals(phien.getAttribute("donVuaDat"))) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
         DonHang donHang = donHangRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         model.addAttribute("donHang", donHang);

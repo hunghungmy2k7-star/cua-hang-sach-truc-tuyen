@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý đơn hàng</title>
+</head>
+<body>
+    <div th:replace="~{menu :: menu}"></div>
+    <h1>Quản lý đơn hàng</h1>
+    <p>Có <b th:text="${danhSach.size()}"></b> đơn hàng</p>
+    <table>
+        <link rel="stylesheet" href="/style.css">
+        <tr>
+            <th>Mã</th>
+            <th>Thời gian</th>
+            <th>Người nhận</th>
+            <th>Số điện thoại</th>
+            <th>Tổng tiền</th>
+            <th></th>
+        </tr>
+        <tr th:each="d : ${danhSach}">
+            <td th:text="${d.id}"></td>
+            <td th:text="${#temporals.format(d.thoiGianDat, 'dd/MM/yyyy HH:mm')}"></td>
+            <td th:text="${d.hoTen}"></td>
+            <td th:text="${d.soDienThoai}"></td>
+            <td th:text="${#numbers.formatInteger(d.tongTien, 1, 'POINT')} + ' đ'"></td>
+            <td><a th:href="@{/don-hang/{id}(id=${d.id})}">Xem</a></td>
+        </tr>
+    </table>
+</body>
+</html>
