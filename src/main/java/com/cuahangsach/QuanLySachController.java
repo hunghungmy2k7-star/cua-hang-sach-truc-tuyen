@@ -57,6 +57,11 @@ public class QuanLySachController {
         sachRepository.save(sach);
         return "redirect:/quan-ly/sach";
     }
+    @PostMapping("/quan-ly/sach/ton-kho/{id}")
+    public String doiTonKho(@PathVariable("id") Long id, @RequestParam("thayDoi") int thayDoi) {
+        sachRepository.doiTonKho(id, thayDoi);
+        return "redirect:/quan-ly/sach";
+    }
 
     private Sach timSach(Long id) {
         return sachRepository.findById(id)

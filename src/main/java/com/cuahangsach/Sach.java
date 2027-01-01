@@ -15,6 +15,7 @@ public class Sach {
     private String tacGia;
     private long gia;
     private String anhBia;
+    private Integer tonKho = 0;
 
     protected Sach() {
     }
@@ -37,6 +38,10 @@ public class Sach {
     public void setAnhBia(String anhBia) {
         this.anhBia = anhBia;
     }
+    public int getTonKho() {
+        return tonKho == null ? 0 : tonKho;
+    }
+
     public Long getId() {
         return id;
     }

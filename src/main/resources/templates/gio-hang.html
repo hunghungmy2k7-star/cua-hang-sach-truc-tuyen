@@ -8,6 +8,7 @@
 <body>
     <div th:replace="~{menu :: menu}"></div>
     <h1>Giỏ hàng</h1>
+    <p th:if="${loi}"><b th:text="${loi}"></b></p>
     <p th:if="${cacDong.isEmpty()}">Giỏ hàng đang trống.</p>
     <table border="1" cellpadding="8" th:unless="${cacDong.isEmpty()}">
         <tr>

@@ -5,12 +5,15 @@ import jakarta.servlet.http.HttpSession;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.interceptor.TransactionAspectSupport;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 public class DonHangController {
@@ -33,17 +36,24 @@ public class DonHangController {
         return "dat-hang";
     }
 
+    @Transactional
     @PostMapping("/dat-hang")
     public String datHang(@RequestParam("hoTen") String hoTen,
                           @RequestParam("soDienThoai") String soDienThoai,
                           @RequestParam("diaChi") String diaChi,
-                          HttpSession phien) {
+                          HttpSession phien, RedirectAttributes thongBao) {
         if (gioHang.getSoLuongTheoMa().isEmpty()) {
             return "redirect:/gio-hang";
         }
         DonHang donHang = new DonHang(hoTen, soDienThoai, diaChi);
         for (Sach sach : sachRepository.findAllById(gioHang.getSoLuongTheoMa().keySet())) {
-            donHang.themDong(sach, gioHang.getSoLuongTheoMa().get(sach.getId()));
+            int soLuong = gioHang.getSoLuongTheoMa().get(sach.getId());
+            if (sachRepository.doiTonKho(sach.getId(), -soLuong) == 0) {
+                TransactionAspectSupport.currentTransactionStatus().setRollbackOnly();
+                thongBao.addFlashAttribute("loi", "Sách \"" + sach.getTen() + "\" chỉ còn " + sach.getTonKho() + " cuốn.");
+                return "redirect:/gio-hang";
+            }
+            donHang.themDong(sach, soLuong);
         }
         donHangRepository.save(donHang);
         gioHang.xoaHet();
@@ -51,7 +61,7 @@ public class DonHangController {
         return "redirect:/don-hang/" + donHang.getId();
     }
 
-        @GetMapping("/don-hang/{id}")
+    @GetMapping("/don-hang/{id}")
     public String xem(@PathVariable("id") Long id, Model model, HttpSession phien, Principal nguoiQuanLy) {
         if (nguoiQuanLy == null && !id.equals(phien.getAttribute("donVuaDat"))) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);

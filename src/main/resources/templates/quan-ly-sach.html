@@ -16,6 +16,7 @@
             <th>Tên sách</th>
             <th>Tác giả</th>
             <th>Giá</th>
+            <th>Còn lại</th>
             <th></th>
         </tr>
         <tr th:each="s : ${danhSach}">
@@ -23,6 +24,14 @@
             <td th:text="${s.ten}"></td>
             <td th:text="${s.tacGia}"></td>
             <td th:text="${#numbers.formatInteger(s.gia, 1, 'POINT')} + ' đ'"></td>
+            <td>
+                <b th:text="${s.tonKho}"></b>
+                <form class="doi" method="post" th:action="@{/quan-ly/sach/ton-kho/{id}(id=${s.id})}">
+                    <button name="thayDoi" value="-1">-1</button>
+                    <button name="thayDoi" value="1">+1</button>
+                    <button name="thayDoi" value="10">+10</button>
+                </form>
+            </td>
             <td>
                 <a th:href="@{/quan-ly/sach/sua/{id}(id=${s.id})}">Sửa</a>
                 <a th:href="@{/quan-ly/sach/anh/{id}(id=${s.id})}">Ảnh</a>
