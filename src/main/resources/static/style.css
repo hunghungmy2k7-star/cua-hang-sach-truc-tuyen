@@ -120,3 +120,11 @@ nav a:hover {
     font-size: 14px;
     white-space: nowrap;
 }
+
+nav form {
+    margin: 0;
+}
+
+nav button {
+    border: 1px solid white;
+}

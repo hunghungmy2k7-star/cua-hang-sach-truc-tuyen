@@ -2,4 +2,10 @@
     <b>Cửa Hàng Sách</b>
     <a href="/sach">Danh sách sách</a>
     <a href="/gio-hang">Giỏ hàng</a>
+    <a th:unless="${daDangNhap}" href="/quan-ly">Chủ cửa hàng</a>
+    <a th:if="${daDangNhap}" href="/quan-ly">Quản lý đơn</a>
+    <a th:if="${daDangNhap}" href="/quan-ly/sach">Quản lý sách</a>
+    <form th:if="${daDangNhap}" method="post" th:action="@{/logout}">
+        <button>Đăng xuất</button>
+    </form>
 </nav>

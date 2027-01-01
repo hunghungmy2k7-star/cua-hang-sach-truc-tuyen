@@ -15,6 +15,7 @@ public class BaoMat {
                 .requestMatchers("/quan-ly/**").authenticated()
                 .anyRequest().permitAll());
         http.formLogin(Customizer.withDefaults());
+        http.logout(thoat -> thoat.logoutSuccessUrl("/sach"));
         return http.build();
     }
 }
