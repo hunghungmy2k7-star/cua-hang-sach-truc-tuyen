@@ -16,6 +16,8 @@
             <th>Người nhận</th>
             <th>Số điện thoại</th>
             <th>Tổng tiền</th>
+            <th>Trạng thái</th>
+            <th>Đổi thành</th>
             <th></th>
         </tr>
         <tr th:each="d : ${danhSach}">
@@ -24,6 +26,12 @@
             <td th:text="${d.hoTen}"></td>
             <td th:text="${d.soDienThoai}"></td>
             <td th:text="${#numbers.formatInteger(d.tongTien, 1, 'POINT')} + ' đ'"></td>
+            <td><span class="nhan" th:classappend="${d.trangThai}" th:text="${d.trangThai.ten}"></span></td>
+            <td>
+                <form class="doi" method="post" th:action="@{/quan-ly/don-hang/{id}/trang-thai(id=${d.id})}">
+                    <button th:each="t : ${cacTrangThai}" th:if="${t != d.trangThai}" name="trangThai" th:value="${t}" th:text="${t.ten}"></button>
+                </form>
+            </td>
             <td><a th:href="@{/don-hang/{id}(id=${d.id})}">Xem</a></td>
         </tr>
     </table>

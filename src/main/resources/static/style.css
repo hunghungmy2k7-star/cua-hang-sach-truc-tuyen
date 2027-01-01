@@ -88,3 +88,35 @@ nav a:hover {
     width: 240px;
     border-radius: 8px;
 }
+
+.nhan {
+    padding: 4px 10px;
+    border-radius: 12px;
+    color: white;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.MOI {
+    background: #1f6fb2;
+}
+
+.DANG_GIAO {
+    background: #b35c00;
+}
+
+.DA_GIAO {
+    background: #2e7d32;
+}
+
+.doi {
+    display: flex;
+    gap: 6px;
+    margin: 0;
+}
+
+.doi button {
+    padding: 4px 10px;
+    font-size: 14px;
+    white-space: nowrap;
+}

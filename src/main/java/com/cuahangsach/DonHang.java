@@ -6,6 +6,8 @@ import java.util.List;
 
 import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 
@@ -20,6 +22,9 @@ public class DonHang {
     private String soDienThoai;
     private String diaChi;
     private LocalDateTime thoiGianDat = LocalDateTime.now();
+    
+    @Enumerated(EnumType.STRING)
+    private TrangThai trangThai = TrangThai.MOI;
 
     @ElementCollection
     private List<DongDonHang> cacDong = new ArrayList<>();
@@ -43,6 +48,13 @@ public class DonHang {
             tong += dong.getThanhTien();
         }
         return tong;
+    }
+        public TrangThai getTrangThai() {
+        return trangThai == null ? TrangThai.MOI : trangThai;
+    }
+
+    public void setTrangThai(TrangThai trangThai) {
+        this.trangThai = trangThai;
     }
 
     public Long getId() { return id; }

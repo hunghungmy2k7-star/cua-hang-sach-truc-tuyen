@@ -9,6 +9,7 @@
     <div th:replace="~{menu :: menu}"></div>
     <h1>Đặt hàng thành công!</h1>
     <p>Mã đơn hàng: <b th:text="${donHang.id}"></b></p>
+    <p>Trạng thái: <span class="nhan" th:classappend="${donHang.trangThai}" th:text="${donHang.trangThai.ten}"></span></p>
     <p>Người nhận: <span th:text="${donHang.hoTen}"></span></p>
     <p>Số điện thoại: <span th:text="${donHang.soDienThoai}"></span></p>
     <p>Địa chỉ: <span th:text="${donHang.diaChi}"></span></p>
