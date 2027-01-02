@@ -21,6 +21,9 @@ public class GioHang {
         public void xoaHet() {
         soLuongTheoMa.clear();
     }
+        public void giam(Long maSach) {
+        soLuongTheoMa.computeIfPresent(maSach, (ma, soLuong) -> soLuong > 1 ? soLuong - 1 : null);
+    }
 
     public Map<Long, Integer> getSoLuongTheoMa() {
         return soLuongTheoMa;

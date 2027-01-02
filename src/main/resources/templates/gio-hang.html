@@ -21,7 +21,13 @@
         <tr th:each="d : ${cacDong}">
             <td th:text="${d.sach().ten}"></td>
             <td th:text="${#numbers.formatInteger(d.sach().gia, 1, 'POINT')} + ' đ'"></td>
-            <td th:text="${d.soLuong()}"></td>
+            <td>
+                <form class="doi" method="post" th:action="@{/gio-hang/them/{id}(id=${d.sach().id})}">
+                    <button th:formaction="@{/gio-hang/giam/{id}(id=${d.sach().id})}">-</button>
+                    <b th:text="${d.soLuong()}"></b>
+                    <button th:disabled="${d.soLuong() >= d.sach().tonKho}">+</button>
+                </form>
+            </td>
             <td th:text="${#numbers.formatInteger(d.thanhTien(), 1, 'POINT')} + ' đ'"></td>
             <td>
                 <form th:action="@{/gio-hang/xoa/{id}(id=${d.sach().id})}" method="post">

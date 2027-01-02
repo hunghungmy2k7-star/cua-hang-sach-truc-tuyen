@@ -160,3 +160,12 @@ h2 {
     border-radius: 4px;
     background: #efe6d8 center / contain no-repeat;
 }
+
+.doi {
+    align-items: center;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
