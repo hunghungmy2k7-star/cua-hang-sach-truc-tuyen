@@ -11,7 +11,8 @@ import org.springframework.transaction.annotation.Transactional;
 public interface SachRepository extends JpaRepository<Sach, Long> {
 
     List<Sach> findByTenContainingIgnoreCase(String tuKhoa);
-
+    
+    List<Sach> findTop4ByTonKhoGreaterThanOrderByIdDesc(int soLuong);
     @Transactional
     @Modifying
     @Query("update Sach s set s.tonKho = coalesce(s.tonKho, 0) + :thayDoi "

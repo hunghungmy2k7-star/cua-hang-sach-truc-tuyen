@@ -128,3 +128,35 @@ nav form {
 nav button {
     border: 1px solid white;
 }
+
+h2 {
+    color: #8b3a1e;
+}
+
+.ke-sach {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.the-sach {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    border: 1px solid #e5d9c9;
+    border-radius: 8px;
+    background: white;
+    color: #333333;
+    text-decoration: none;
+}
+
+.the-sach:hover {
+    border-color: #8b3a1e;
+}
+
+.bia-the {
+    height: 200px;
+    border-radius: 4px;
+    background: #efe6d8 center / contain no-repeat;
+}

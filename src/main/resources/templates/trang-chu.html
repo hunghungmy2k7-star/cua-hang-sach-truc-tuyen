@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách sách</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div th:replace="~{menu :: menu}"></div>
+    <h1>Chào mừng bạn đến với Cửa Hàng Sách!</h1>
+    <form action="/sach" method="get">
+        <input type="text" name="tuKhoa" th:value="${tuKhoa}" placeholder="Nhập tên sách">
+        <button type="submit">Tìm</button>
+    </form>
+        <h2>Sách nổi bật</h2>
+    <p th:if="${sachNoiBat.isEmpty()}">Chưa có sách nào còn hàng.</p>
+    <div class="ke-sach">
+        <a class="the-sach" th:each="s : ${sachNoiBat}" th:href="@{/sach/{id}(id=${s.id})}">
+            <div class="bia-the" th:style="${s.anhBia} ? |background-image: url('@{/anh-bia/{ten}(ten=${s.anhBia})}')| : ''"></div>
+            <b th:text="${s.ten}"></b>
+            <span th:text="${s.tacGia}"></span>
+            <span th:text="${#numbers.formatInteger(s.gia, 1, 'POINT')} + ' đ'"></span>
+        </a>
+    </div>
+    <p><a href="/sach">Xem tất cả sách</a></p>
+</body>
+</html>
