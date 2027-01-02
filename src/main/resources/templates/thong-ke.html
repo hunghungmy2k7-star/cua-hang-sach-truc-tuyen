@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thống Kê</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div th:replace="~{menu :: menu}"></div>
+        <h1>Thống kê</h1>
+    <div class="ke-sach">
+        <div class="the-sach">
+            <span>Tổng số đơn</span>
+            <b class="so-lon" th:text="${soDon}"></b>
+        </div>
+        <div class="the-sach">
+            <span>Doanh thu (đơn đã giao)</span>
+            <b class="so-lon" th:text="${#numbers.formatInteger(doanhThu, 1, 'POINT')} + ' đ'"></b>
+        </div>
+        <div class="the-sach">
+            <span>Tiền các đơn chưa giao xong</span>
+            <b class="so-lon" th:text="${#numbers.formatInteger(chuaGiaoXong, 1, 'POINT')} + ' đ'"></b>
+        </div>
+    </div>
+    <h2>Sách bán chạy</h2>
+    <p th:if="${banChay.isEmpty()}">Chưa có đơn hàng nào.</p>
+    <table th:unless="${banChay.isEmpty()}">
+        <tr>
+            <th>Tên sách</th>
+            <th>Số cuốn đã đặt</th>
+            <th>Thành tiền</th>
+        </tr>
+        <tr th:each="s : ${banChay}">
+            <td th:text="${s.tenSach()}"></td>
+            <td th:text="${s.soLuong()}"></td>
+            <td th:text="${#numbers.formatInteger(s.tien(), 1, 'POINT')} + ' đ'"></td>
+        </tr>
+    </table>
+</body>
+</html>

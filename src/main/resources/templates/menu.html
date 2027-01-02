@@ -5,6 +5,7 @@
     <a th:unless="${daDangNhap}" href="/quan-ly">Chủ cửa hàng</a>
     <a th:if="${daDangNhap}" href="/quan-ly">Quản lý đơn</a>
     <a th:if="${daDangNhap}" href="/quan-ly/sach">Quản lý sách</a>
+    <a th:if="${daDangNhap}" href="/quan-ly/thong-ke">Thống kê</a>
     <form th:if="${daDangNhap}" method="post" th:action="@{/logout}">
         <button>Đăng xuất</button>
     </form>

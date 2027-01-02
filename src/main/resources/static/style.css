@@ -195,3 +195,18 @@ select {
     border-radius: 6px;
     font-size: 16px;
 }
+
+.so-lon {
+    font-size: 24px;
+    color: #8b3a1e;
+}
+
+nav {
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    justify-content: flex-end;
+}
+
+nav a, nav button {
+    white-space: nowrap;
+}
