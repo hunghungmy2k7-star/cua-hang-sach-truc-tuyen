@@ -12,6 +12,11 @@
         <p>Tên sách: <input type="text" name="ten" th:value="${sach.ten}" required></p>
         <p>Tác giả: <input type="text" name="tacGia" th:value="${sach.tacGia}" required></p>
         <p>Giá (đồng): <input type="number" name="gia" th:value="${sach.gia}" min="0" required></p>
+        <p>Thể loại:
+            <select name="theLoai">
+                <option th:each="t : ${cacTheLoai}" th:value="${t}" th:text="${t.ten}" th:selected="${t == sach.theLoai}"></option>
+            </select>
+        </p>
         <button type="submit">Lưu</button>
     </form>
     <p><a href="/quan-ly/sach">Quay lại</a></p>

@@ -15,6 +15,7 @@
             <th>Mã</th>
             <th>Tên sách</th>
             <th>Tác giả</th>
+            <th>Thể loại</th>
             <th>Giá</th>
             <th>Còn lại</th>
             <th></th>
@@ -23,6 +24,7 @@
             <td th:text="${s.id}"></td>
             <td th:text="${s.ten}"></td>
             <td th:text="${s.tacGia}"></td>
+            <td th:text="${s.theLoai.ten}"></td>
             <td th:text="${#numbers.formatInteger(s.gia, 1, 'POINT')} + ' đ'"></td>
             <td>
                 <b th:text="${s.tonKho}"></b>

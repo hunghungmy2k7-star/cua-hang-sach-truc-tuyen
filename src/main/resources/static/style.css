@@ -169,3 +169,29 @@ button:disabled {
     opacity: 0.4;
     cursor: not-allowed;
 }
+
+.the-loai {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.the-loai a {
+    padding: 6px 14px;
+    border: 1px solid #8b3a1e;
+    border-radius: 16px;
+    text-decoration: none;
+}
+
+.the-loai .dang-chon {
+    background: #8b3a1e;
+    color: white;
+}
+
+select {
+    padding: 8px 12px;
+    border: 1px solid #cbb9a3;
+    border-radius: 6px;
+    font-size: 16px;
+}

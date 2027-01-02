@@ -10,6 +10,7 @@
     <h1 th:text="${sach.ten}"></h1>
     <img class="bia-lon" th:if="${sach.anhBia}" th:src="@{/anh-bia/{ten}(ten=${sach.anhBia})}" alt="Ảnh bìa">
     <p>Tác giả: <span th:text="${sach.tacGia}"></span></p>
+    <p>Thể loại: <a th:href="@{/sach(theLoai=${sach.theLoai})}" th:text="${sach.theLoai.ten}"></a></p>
     <p>Giá: <span th:text="${#numbers.formatInteger(sach.gia, 1, 'POINT')} + ' đ'"></span></p>
     <p th:if="${sach.tonKho > 0}">Còn lại: <b th:text="${sach.tonKho}"></b> cuốn</p>
     <p th:unless="${sach.tonKho > 0}"><b>Hết hàng</b></p>

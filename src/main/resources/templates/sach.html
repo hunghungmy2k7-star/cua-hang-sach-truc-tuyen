@@ -12,6 +12,10 @@
         <input type="text" name="tuKhoa" th:value="${tuKhoa}" placeholder="Nhập tên sách">
         <button type="submit">Tìm</button>
     </form>
+    <div class="the-loai">
+        <a th:href="@{/sach(tuKhoa=${tuKhoa})}" th:classappend="${theLoaiDangChon == null} ? 'dang-chon'">Tất cả</a>
+        <a th:each="t : ${cacTheLoai}" th:href="@{/sach(tuKhoa=${tuKhoa},theLoai=${t})}" th:classappend="${theLoaiDangChon == t} ? 'dang-chon'" th:text="${t.ten}"></a>
+    </div>
     <p th:if="${danhSach.isEmpty()}">Không tìm thấy sách nào.</p>
     <table border="1" cellpadding="8">
         <tr>
